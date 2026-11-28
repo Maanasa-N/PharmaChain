@@ -1,8 +1,8 @@
 # TRACE-X PharmaChain
 
-A smart contract that follows a medicine batch from factory to pharmacy and checks every step against the rules. Impossible actions are rejected. Suspicious evidence is flagged and kept as a tamper-proof record. Licence problems are sent to the regulator as a separate alert.
+A smart contract that follows a medicine batch from factory to pharmacy and checks every step against the rules. Impossible actions are rejected. Suspicious evidence is flagged and kept as a tamper-proof record.
 
-Built for the FLARE Open Innovation hackathon. Deployed on Mantle Sepolia: [`0xd5F7…5d50D`](https://sepolia.mantlescan.xyz/address/0xd5F7e9caE991F3D9e8Bd5d98e1556FE497e5d50D) (this deployment is the earlier version, where a licence problem was a normal flag).
+Built for the FLARE Open Innovation hackathon. Deployed on Mantle Sepolia: [`0xd5F7…5d50D`](https://sepolia.mantlescan.xyz/address/0xd5F7e9caE991F3D9e8Bd5d98e1556FE497e5d50D).
 
 ---
 
@@ -32,7 +32,7 @@ flowchart LR
     C -->|rejected| X[Transaction reverts<br/>with a reason]
     C -->|accepted| L[Event log + hash chain]
     L -->|flags raised| V[RuleViolation event]
-    L -->|licence problem| A[LicenceAlert event<br/>for the regulator]
+    L -->|licence problem| A[Flag or regulator alert<br/>design option]
     L --> D[Streamlit dashboard<br/>verify a batch]
 ```
 
@@ -59,7 +59,7 @@ flowchart LR
 | Serial number reported as duplicate | **Flag** (bit 3) | Counterfeit |
 | QR scan fails at least `qrThreshold` times in a batch | **Flag** (bit 0) | Fake QR |
 | Temperature outside range (plus tolerance) at least `tempThreshold` times | **Flag** (bit 2) | Cold-chain abuse |
-| Company licence inactive or expired at event time | **Alert** (`LicenceAlert` event, batch not marked failed) | Regulatory breach |
+| Company licence inactive or expired at event time | **Flag** or **regulator alert** (see trade-off below) | Regulatory breach |
 | Missing GPS at least `gpsThreshold` times (off by default) | **Flag** (bit 5) | Untracked movement |
 
 Why flags are counted instead of always raising: genuine batches also have the odd failed scan or temperature blip. The regulator can set how many are tolerated. The values used in my tests (QR = 4, temperature = 2, tolerance = 3 °C) came from tuning on the data.
@@ -70,23 +70,26 @@ Replayed **8,944 events from 465 batches** (265 fraudulent, 200 genuine) through
 
 ![Flag rate by fraud type](docs/flag_rates.png)
 
-- Theft, counterfeit, tampering, duplicate batch and fake QR were flagged **100%** of the time.
-- Temperature abuse was flagged 60% of the time.
-- **4.5% of genuine batches were wrongly flagged** (all from the QR rule).
+The chart compares two ways of handling a company whose licence is inactive or expired.
+
+- Theft, counterfeit, tampering, duplicate batch and fake QR were flagged **100%** of the time with either option.
+- Temperature abuse was flagged 70% (Option A) or 60% (Option B) of the time.
+- Genuine batches wrongly flagged: **16%** (Option A) or **4.5%** (Option B).
 - The sample is stratified and has more fraud than real life, so precision here is **not** the real-world figure.
 
-#### Trade-off: the licence rule
+#### Trade-off: how to treat the licence rule
 
-In the first version the licence rule raised a normal flag. An ablation (switching rules on and off) showed it was the main source of false alarms:
-
-| Design | Fraud caught (recall) | Precision | Genuine batches wrongly flagged |
+| Option | Fraud caught (recall) | Precision | Genuine batches wrongly flagged |
 |---|---|---|---|
-| Licence as a normal flag (old) | 0.73 | 0.86 | 16.0% |
-| Licence as a regulator alert (**current**) | 0.63 | 0.95 | **4.5%** |
+| A. Licence problem raises a normal flag | 0.73 | 0.86 | 16.0% |
+| B. Licence problem is a separate regulator alert | 0.63 | 0.95 | 4.5% |
 
-On its own the licence rule is weak: precision 0.73 and 12.5% of genuine batches hit. But it also touches fraud the other rules miss.
+On its own the licence rule is weak (precision 0.73, 12.5% of genuine batches hit), but it also catches fraud the other rules miss.
 
-So the contract now treats it as a **soft alert**. A licence problem emits a separate `LicenceAlert` event for the regulator to review. It does not set a violation flag and does not mark the batch as failed. False alarms drop from 16% to 4.5%, and the regulator still sees every licence problem (the yellow bars in the chart).
+- **Option A** catches more fraud but raises many false alarms on genuine batches.
+- **Option B** keeps the licence check, but sends it to the regulator as a "please review" notice instead of marking the batch as failed. False alarms drop sharply, but some fraud is only caught if the regulator follows up.
+
+Which option is better depends on how much a false alarm costs compared with a missed fraud. Both are possible with the same contract design; this is left open as a design choice.
 
 ### Attacks that need custody data
 
@@ -111,10 +114,7 @@ I also compared storing the full record on-chain against storing only a hash (th
 
 A Streamlit dashboard sits on top of the contract. It has four pages: Home, Regulator (register companies, suspend licences), Supply chain (record steps), and Verify a batch (full history and warnings).
 
-<!-- Add your own screenshots in docs/ and uncomment:
-![Home](docs/app_home.png)
-![Verify a batch](docs/app_verify.png)
--->
+![Regulator page of the dashboard](docs/app_regulator.png)
 
 ## Project layout
 
@@ -132,7 +132,7 @@ pipeline/               chain.py helpers + the run order:
 dapp/                   Streamlit dashboard and its Web3.py backend
 data/                   prepared 465-batch sample used by the pipeline
 results/                CSVs behind every number in this README
-docs/                   charts
+docs/                   charts and dashboard screenshot
 ```
 
 `results/deployment.json` is the last local test chain. `deployment-mantleSepolia.json` is the public testnet deployment.
@@ -166,7 +166,7 @@ To deploy to Mantle Sepolia, store a throwaway testnet key with `npx hardhat var
 ## Limitations
 
 - The data has no per-event custodian, so custody attacks are injected tests, not real detections.
-- Making the licence rule an alert cut false flags from 16% to 4.5%, but recall fell from 0.73 to 0.63. Some fraud now shows up only as a licence alert, so it depends on the regulator following it up.
+- The licence rule is a trade-off: as a flag it raises false alarms on 16% of genuine batches; as a regulator alert it cuts that to 4.5% but catches less fraud on its own.
 - The replay sample is stratified, so precision is optimistic.
 - A gateway account submits events. If its sensors or key are compromised, bad data goes on-chain. The blockchain proves the record was not edited, not that the sensor told the truth.
 - Tested on a local node and deployed once on a testnet. It has not had a security audit.
