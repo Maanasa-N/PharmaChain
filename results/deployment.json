@@ -1,0 +1,9 @@
+{
+  "gps_threshold": 0,
+  "address": "0xC0Bd89573eDD265D3d9E0073f6D1e21e9Df5E1DA",
+  "deploy_gas": 1915754,
+  "temp_tolerance_x10": 30,
+  "qr_threshold": 4,
+  "temp_threshold": 2,
+  "rpc": "http://127.0.0.1:8545"
+}

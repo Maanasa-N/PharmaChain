@@ -1,0 +1,5 @@
+entity_id,entity_type,country,license_status,is_importer
+PK_DIS_0000,distributor,PK,active,False
+PK_DIS_0001,distributor,PK,active,True
+KSA_DIS_0001,distributor,KSA,active,False
+KSA_DIS_0000,distributor,KSA,active,True

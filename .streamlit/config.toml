@@ -1,0 +1,24 @@
+# Hospital-green theme for the Streamlit dashboard (run streamlit from the repo root)
+[theme]
+base = "light"
+primaryColor = "#2E7D32"            # hospital green: buttons, active tabs, links
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF6F0"
+textColor = "#1F2937"
+linkColor = "#1B7F4B"
+borderColor = "#CFE3D4"
+greenColor = "#2E7D32"
+blueColor = "#0F766E"               # info boxes in teal-green instead of default blue
+blueBackgroundColor = "#E6F4F1"
+blueTextColor = "#0F5F58"
+baseRadius = "0.6rem"
+
+[theme.sidebar]
+backgroundColor = "#1B4332"         # deep clinical green
+secondaryBackgroundColor = "#24573F"
+textColor = "#FFFFFF"
+linkColor = "#A7E3BF"
+borderColor = "#2F6B4F"
+primaryColor = "#52B788"
+codeBackgroundColor = "#24573F"
+codeTextColor = "#E8F5EE"

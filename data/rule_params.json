@@ -1,0 +1,20 @@
+{
+  "qr_k": 4,
+  "tol_x10": 30,
+  "temp_k": 2,
+  "train_qr": {
+    "qr_k": 4.0,
+    "tpr": 0.9847,
+    "fpr_genuine": 0.0687,
+    "flag_other_fraud": 0.0,
+    "J": 0.916
+  },
+  "train_temp": {
+    "tol_x10": 30.0,
+    "temp_k": 2.0,
+    "tpr": 0.6204,
+    "fpr_genuine": 0.0001,
+    "flag_other_fraud": 0.0,
+    "J": 0.6203
+  }
+}

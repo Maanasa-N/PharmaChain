@@ -1,0 +1,10 @@
+fraud_type,scenario,expected,attempts,blocked,correct_pct
+diversion,C1 normal distributor receipt,accepted,30,0,100.0
+diversion,D1 receipt by unregistered party,blocked,30,30,100.0
+diversion,D2 receipt by foreign non-importer,blocked,30,30,100.0
+genuine,C2 receipt by foreign licensed importer,accepted,30,0,100.0
+relabel,R1 re-mint same serial with later expiry,blocked,25,25,100.0
+relabel,R2 stored expiry unchanged,blocked,25,25,100.0
+unauthorized_manufacturer,U1 mint by unregistered factory,blocked,30,30,100.0
+unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,30,30,100.0
+unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,30,30,100.0

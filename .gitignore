@@ -1,0 +1,10 @@
+.venv/
+.venv-slither/
+node_modules/
+artifacts/
+cache/
+__pycache__/
+*.pyc
+.env
+dapp/state.json
+.ipynb_checkpoints/

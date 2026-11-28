@@ -1,0 +1,7 @@
+{
+  "events": 500,
+  "full_record_median_gas": 146532,
+  "hybrid_hash_median_gas": 27571,
+  "extra_gas_per_event": 118961,
+  "storage_slots_full": 6
+}

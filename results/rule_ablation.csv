@@ -1,0 +1,9 @@
+rules,TP,FN,FP,TN,recall,precision,genuine_false_rejection
+hard flags only (current design),168,97,9,191,0.634,0.949,0.045
+hard flags + licence as a flag (old design),193,72,32,168,0.728,0.858,0.16
+only qr,90,175,9,191,0.34,0.909,0.045
+only seal,60,205,0,200,0.226,1.0,0.0
+only temp,18,247,0,200,0.068,1.0,0.0
+only dup_serial,60,205,0,200,0.226,1.0,0.0
+only gps,0,265,0,200,0.0,0.0,0.0
+only licence,67,198,25,175,0.253,0.728,0.125

@@ -1,0 +1,4 @@
+pandas
+pyarrow
+web3
+streamlit

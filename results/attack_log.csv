@@ -1,0 +1,261 @@
+batch_id,fraud_type,scenario,expected,outcome,reason,correct
+BATCH_000243,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_000243,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_000544,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_000544,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_000544,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_001117,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_001117,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_001389,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_001389,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_001767,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_001767,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_001767,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_003533,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_003533,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_003533,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_003698,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_003698,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_003698,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_004415,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_004415,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_004474,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_004474,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_004474,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_004954,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_004954,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_004954,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_005267,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_005267,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_005267,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_005951,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_005951,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_005951,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_009378,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_009378,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_009378,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_009572,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_009572,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_009572,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_009867,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_009867,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_009867,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_009920,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_009920,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_009920,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_010164,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_010164,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_010164,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_010833,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_010833,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_010833,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_012227,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_012227,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_012534,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_012534,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_014460,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_014460,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_014460,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_017689,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_017689,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_017689,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_018885,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_018885,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_018885,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_019369,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_019369,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_019595,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_019595,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_019873,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_019873,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_019873,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_021065,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_021065,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_021065,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_021677,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_021677,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_021677,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_022036,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_022036,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_022036,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_023149,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_023149,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_023149,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_023445,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_023445,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_023445,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_023887,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_023887,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_024135,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_024135,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_024253,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_024253,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_024253,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_024459,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_024459,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_024459,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_024774,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_024774,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_024774,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_025238,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_025238,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_025238,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_026157,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_026157,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_028012,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_028012,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_028012,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_028317,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_028317,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_028587,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_028587,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_028587,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_029066,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_029066,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_029478,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_029478,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_029478,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_029530,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_029530,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_029530,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_029799,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_029799,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_029799,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_031871,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_031871,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_031948,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_031948,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_031948,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_032599,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_032599,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_032599,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_033453,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_033453,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_033453,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_035209,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_035209,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_035495,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_035495,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_035495,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_036265,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_036265,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_036265,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_037406,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_037406,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_037406,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_039737,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_039737,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_041982,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_041982,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_041996,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_041996,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_041996,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_042140,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_042140,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_042849,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_042849,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_042849,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_043481,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_043481,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_043786,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_043786,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_043786,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_044124,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_044124,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_044124,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_044491,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_044491,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_044491,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_047093,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_047093,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_047093,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_047513,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_047513,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_047513,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_048018,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_048018,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_048018,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_048217,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_048217,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_048389,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_048389,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_048389,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_048964,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_048964,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_048964,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_049434,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_049434,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_049434,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_049876,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_049876,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_049876,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_049940,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_049940,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_049940,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_050277,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_050277,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_050697,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_050697,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_050697,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_051638,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_051638,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_051638,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_051757,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_051757,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_052566,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_052566,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_052566,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_052664,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_052664,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_052664,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_053017,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_053017,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_053491,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_053491,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_053491,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_053618,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_053618,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_053618,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_055009,unauthorized_manufacturer,U1 mint by unregistered factory,blocked,blocked,not a manufacturer,True
+BATCH_055009,unauthorized_manufacturer,U2 mint by registered non-manufacturer,blocked,blocked,not a manufacturer,True
+BATCH_055009,unauthorized_manufacturer,U3 manufacturing event by another manufacturer,blocked,blocked,not batch manufacturer,True
+BATCH_055948,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_055948,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_056268,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_056268,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_056268,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_056758,relabel,R1 re-mint same serial with later expiry,blocked,blocked,duplicate serial,True
+BATCH_056758,relabel,R2 stored expiry unchanged,blocked,blocked,expiry is immutable,True
+BATCH_058505,diversion,D1 receipt by unregistered party,blocked,blocked,actor role not allowed for step,True
+BATCH_058505,diversion,D2 receipt by foreign non-importer,blocked,blocked,cross-border custodian not importer,True
+BATCH_058505,diversion,C1 normal distributor receipt,accepted,accepted,,True
+BATCH_000185,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_000335,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_000556,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_000812,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_000867,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_001059,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_002119,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_002626,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_002828,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_003415,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_003778,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_003821,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_003904,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_004186,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_004772,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_005257,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_005607,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_006083,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_006367,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_007128,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_008119,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_008160,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_008354,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_008417,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_008560,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_009424,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_009609,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_009785,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_009914,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
+BATCH_010936,genuine,C2 receipt by foreign licensed importer,accepted,accepted,,True
