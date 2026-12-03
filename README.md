@@ -4,6 +4,10 @@ A smart contract that follows a medicine batch from factory to pharmacy and chec
 
 Built for the FLARE Open Innovation hackathon. Deployed on Mantle Sepolia: [`0xd5F7…5d50D`](https://sepolia.mantlescan.xyz/address/0xd5F7e9caE991F3D9e8Bd5d98e1556FE497e5d50D).
 
+**Live demo:** https://pharmachain.streamlit.app
+
+The live demo runs on a temporary in-memory blockchain inside the app, not on Mantle Sepolia. All visitors share it, and it resets when the app goes to sleep. If you see "Set up the network", click **Deploy and register** (about one minute).
+
 ---
 
 ## The problem
@@ -178,7 +182,3 @@ TRACE-X v1 (doi:10.5281/zenodo.21441110), 1,201,800 transactions. The `data/` fo
 ## Tech
 
 Solidity 0.8.24, OpenZeppelin AccessControl, Hardhat, Python, Web3.py, pandas, Streamlit, Mantle Sepolia.
-
-## Licence
-
-MIT

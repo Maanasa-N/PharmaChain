@@ -1,4 +1,6 @@
-pandas
-pyarrow
-web3
-streamlit
+pandas==3.1.2
+pyarrow==26.0.1
+web3==8.0.0
+eth-tester[py-evm]==0.14.0b1
+py-evm==0.12.1b1
+streamlit==1.68.0

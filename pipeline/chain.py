@@ -7,6 +7,12 @@ import time
 from web3 import Web3
 from web3.exceptions import ContractLogicError
 
+try:                                   # in-memory chain used by the online demo
+    from eth_tester.exceptions import TransactionFailed
+    REVERT_ERRORS = (ContractLogicError, TransactionFailed)
+except ImportError:
+    REVERT_ERRORS = (ContractLogicError,)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ARTIFACT = os.path.join(HERE, "..", "artifacts", "contracts", "PharmaChain.sol", "PharmaChain.json")
 
@@ -31,13 +37,13 @@ def send(w3, fn, sender):
     try:
         rcpt = w3.eth.wait_for_transaction_receipt(fn.transact({"from": sender}))
         return ("ok" if rcpt.status == 1 else "failed"), "", rcpt, (time.perf_counter() - t0) * 1000
-    except ContractLogicError as err:
+    except REVERT_ERRORS as err:
         return "reverted", revert_reason(err), None, (time.perf_counter() - t0) * 1000
 
 
 def revert_reason(err):
     """Pull the require() message out of a web3 error, e.g. 'duplicate serial'."""
-    m = re.search(r"reason string '([^']*)'", str(err))
+    m = re.search(r"reason string '([^']*)'", str(err)) or re.search(r"execution reverted: (.+)", str(err))
     return m.group(1) if m else str(err)[:120]
 
 

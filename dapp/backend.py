@@ -41,8 +41,15 @@ def flag_names(flags):
 
 
 class DApp:
-    def __init__(self, rpc="http://127.0.0.1:8545"):
-        self.w3 = connect(rpc)
+    def __init__(self, rpc=None):
+        rpc = rpc or os.environ.get("PHARMACHAIN_RPC", "http://127.0.0.1:8545")
+        try:                                           # a Hardhat node is running (local use)
+            self.w3 = connect(rpc)
+            self.network = f"Hardhat local (chain {self.w3.eth.chain_id})"
+        except Exception:                              # no node (e.g. Streamlit Cloud): in-memory chain
+            from web3 import EthereumTesterProvider, Web3
+            self.w3 = Web3(EthereumTesterProvider())
+            self.network = "In-memory demo chain (resets when the app restarts)"
         self.regulator, self.gateway = self.w3.eth.accounts[0], self.w3.eth.accounts[1]
         self.abi = json.load(open(os.path.join(ROOT, "artifacts", "contracts", "PharmaChain.sol",
                                                "PharmaChain.json")))["abi"]
@@ -85,7 +92,7 @@ class DApp:
                       "country": int(r.country_code), "importer": bool(r.importer),
                       "licence_active": bool(r.licence_active)} for r in ents.itertuples()]
         self.state = {"address": self.pc.address, "companies": companies,
-                      "medicines": meds[["medicine_id", "min_x10", "max_x10"]].to_dict("records"), "batches": {}}
+                      "medicines": meds[["medicine_id", "min_x10", "max_x10"]].to_dict("records"), "batches": {}, "start_block": self.w3.eth.block_number}
         self._save()
 
     # -------------------------------------------------------------- regulator
@@ -131,7 +138,7 @@ class DApp:
         return next((c for c in self.state["companies"] if c["address"].lower() == addr.lower()), None)
 
     def flagged_batches(self):
-        logs = self.pc.events.RuleViolation().get_logs(from_block=0)
+        logs = self.pc.events.RuleViolation().get_logs(from_block=self.state.get("start_block", 0))
         rows = [{"batch": self.batch_name(l["args"]["batchId"]), "leg": l["args"]["leg"],
                  "step": STEPS[l["args"]["step"]], "warnings": ", ".join(flag_names(l["args"]["flags"]))}
                 for l in logs]
@@ -223,10 +230,10 @@ class DApp:
     # ----------------------------------------------------------------- verify
     def history(self, name):
         key = b32(name)
-        recs = self.pc.events.EventRecorded().get_logs(from_block=0, argument_filters={"batchId": key})
-        viols = self.pc.events.RuleViolation().get_logs(from_block=0, argument_filters={"batchId": key})
+        recs = self.pc.events.EventRecorded().get_logs(from_block=self.state.get("start_block", 0), argument_filters={"batchId": key})
+        viols = self.pc.events.RuleViolation().get_logs(from_block=self.state.get("start_block", 0), argument_filters={"batchId": key})
         vmap = {(v["args"]["leg"], v["args"]["step"]): v["args"]["flags"] for v in viols}
-        alerts = self.pc.events.LicenceAlert().get_logs(from_block=0, argument_filters={"batchId": key})
+        alerts = self.pc.events.LicenceAlert().get_logs(from_block=self.state.get("start_block", 0), argument_filters={"batchId": key})
         amap = {(x["args"]["leg"], x["args"]["step"]) for x in alerts}
         rows = []
         for l in recs:

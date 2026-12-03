@@ -41,7 +41,7 @@ PAGES = [":material/home: Home", ":material/account_balance: Regulator", ":mater
          ":material/verified: Verify a batch"]
 page = st.sidebar.radio("Go to", PAGES)
 st.sidebar.divider()
-st.sidebar.write(f"**Network:** Hardhat local (chain {dapp.w3.eth.chain_id})")
+st.sidebar.write(f"**Network:** {dapp.network}")
 st.sidebar.write(f"**Block:** {dapp.w3.eth.block_number}")
 if dapp.is_ready():
     st.sidebar.success(f"Contract: `{dapp.pc.address[:10]}…`")

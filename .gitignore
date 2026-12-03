@@ -1,7 +1,8 @@
 .venv/
 .venv-slither/
 node_modules/
-artifacts/
+artifacts/build-info/
+artifacts/**/*.dbg.json
 cache/
 __pycache__/
 *.pyc
