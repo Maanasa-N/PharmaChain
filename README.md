@@ -178,7 +178,3 @@ TRACE-X v1 (doi:10.5281/zenodo.21441110), 1,201,800 transactions. The `data/` fo
 ## Tech
 
 Solidity 0.8.24, OpenZeppelin AccessControl, Hardhat, Python, Web3.py, pandas, Streamlit, Mantle Sepolia.
-
-## Licence
-
-MIT
