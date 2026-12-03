@@ -136,14 +136,13 @@ with st.sidebar:
         if st.button("Redeploy (fresh contract)", width="stretch", icon=":material/restart_alt:", key="redeploy"):
             deploy_world()
 
-if con.pc is None:
+if con.pc is None:                             # first visit: deploy by itself (a few seconds), no click needed
     st.title("PharmaChain contract console")
-    st.info("This deploys a fresh PharmaChain contract, sets the tuned rules (QR 4, temperature 2, "
-            "tolerance 3 °C), adds one cold-chain medicine and registers 10 demo companies.",
-            title="Start here", icon=":material/rocket_launch:")
-    if st.button("Deploy PharmaChain + demo world", type="primary", icon=":material/rocket_launch:", key="deploy"):
-        deploy_world()
-    st.stop()
+    st.info("Deploying a fresh PharmaChain contract, setting the tuned rules (QR 4, temperature 2, "
+            "tolerance 3 °C), adding one cold-chain medicine and registering 10 demo companies. "
+            "Use **Redeploy (fresh contract)** in the sidebar to start over.",
+            title="Setting up", icon=":material/rocket_launch:")
+    deploy_world()
 world: World = ss.world
 
 st.title("PharmaChain contract console")
