@@ -4,9 +4,11 @@ A smart contract that follows a medicine batch from factory to pharmacy and chec
 
 Built for the FLARE Open Innovation hackathon. Deployed on Mantle Sepolia: [`0xd5F7…5d50D`](https://sepolia.mantlescan.xyz/address/0xd5F7e9caE991F3D9e8Bd5d98e1556FE497e5d50D).
 
-**Live demo:** https://pharmachain.streamlit.app
+**Live demo**
+- Dashboard: https://pharmachain.streamlit.app (track and verify medicine batches)
+- Contract console: https://pharmachain-console.streamlit.app (try each fraud yourself and see whether the contract accepts, flags or blocks it)
 
-The live demo runs on a temporary in-memory blockchain inside the app, not on Mantle Sepolia. All visitors share it, and it resets when the app goes to sleep. If you see "Set up the network", click **Deploy and register** (about one minute).
+The live demo runs on a temporary in-memory blockchain inside the app, not on Mantle Sepolia. On the dashboard all visitors share one chain. It sets itself up automatically (about one minute) after the app wakes from sleep. The console gives each visitor their own chain.
 
 ---
 
@@ -118,6 +120,8 @@ I also compared storing the full record on-chain against storing only a hash (th
 
 A Streamlit dashboard sits on top of the contract. It has four pages: Home, Regulator (register companies, suspend licences), Supply chain (record steps), and Verify a batch (full history and warnings).
 
+A second screen, the contract console (`dapp/console.py`), is for live demos. You choose every input and wallet yourself, and the contract answers **accepted**, **flagged** or **blocked**. It also has one-click fraud scenarios (fake gateway, relabelling, diversion, cold-chain abuse, edited records and more), each showing which rule handles it.
+
 ![Regulator page of the dashboard](docs/app_regulator.png)
 
 ## Project layout
@@ -133,7 +137,7 @@ pipeline/               chain.py helpers + the run order:
   04_attack_injection.py  test attacks the data cannot show
   run_all.py              runs 02 -> 03 -> 04
   dataset_prep/           00, 01, 05: need the raw TRACE-X dataset (optional)
-dapp/                   Streamlit dashboard and its Web3.py backend
+dapp/                   Streamlit dashboard (app.py) and contract console (console.py), with their Web3.py back ends
 data/                   prepared 465-batch sample used by the pipeline
 results/                CSVs behind every number in this README
 docs/                   charts and dashboard screenshot
@@ -159,7 +163,10 @@ npx hardhat node
 pip install -r requirements.txt
 python pipeline/run_all.py        # replay -> evaluate -> attack tests (about 10 minutes)
 streamlit run dapp/app.py       # open the dashboard
+streamlit run dapp/console.py   # open the contract console (a second Streamlit window)
 ```
+
+Both screens also run without `npx hardhat node`: they then use an in-memory blockchain, as the live demo does.
 
 `run_all.py` runs `02_replay.py`, `03_evaluate.py` and `04_attack_injection.py` in order. You can also run them one by one.
 

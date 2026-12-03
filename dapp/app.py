@@ -1,10 +1,11 @@
 """
 PharmaChain DApp - Streamlit front end for the PharmaChain smart contract.
 
-Run (with `npx hardhat node` running in another window):
-    streamlit run dapp/app.py        (from the repo root)
+Run (from the repo root; uses `npx hardhat node` if it is running, otherwise an in-memory chain):
+    streamlit run dapp/app.py
 """
 import datetime as dt
+import threading
 
 import pandas as pd
 import streamlit as st
@@ -48,17 +49,38 @@ if dapp.is_ready():
 else:
     st.sidebar.warning("Contract not deployed")
 
-if not dapp.is_ready() or st.sidebar.button("Reset network", icon=":material/restart_alt:", help="Deploy a fresh contract"):
-    st.title("Set up the network")
-    st.write("This deploys **PharmaChain** and registers the TRACE-X companies (1,020) and medicines (238). "
-             "It takes about a minute. You only do this once per `hardhat node` session.")
-    if st.button("Deploy and register", icon=":material/rocket_launch:", type="primary"):
-        bar = st.progress(0.0, text="Registering companies and medicines …")
-        dapp.setup_network(progress=lambda f: bar.progress(f, text=f"Registering … {int(f * 100)} %"))
-        bar.progress(1.0, text="Done")
-        st.success(f"Deployed at {dapp.pc.address}")
-        st.rerun()
-    st.stop()
+@st.cache_resource
+def setup_lock():                              # one lock for all visitors: only one setup runs at a time
+    return threading.Lock()
+
+
+def set_up_network(fresh=False):
+    """Deploy PharmaChain and register the TRACE-X companies and medicines (about a minute).
+    Runs by itself when no contract exists, so visitors never have to click anything."""
+    st.title("Setting up the network")
+    st.write("Deploying **PharmaChain** and registering the TRACE-X companies (1,020) and medicines (238). "
+             "This takes about a minute and happens only once; everyone after you uses the same network.")
+    lock = setup_lock()
+    if lock.acquire(blocking=False):
+        try:
+            if fresh or not dapp.is_ready():   # another visitor may have just finished it
+                bar = st.progress(0.0, text="Registering companies and medicines …")
+                dapp.setup_network(progress=lambda f: bar.progress(f, text=f"Registering … {int(f * 100)} %"))
+                bar.progress(1.0, text="Done")
+        finally:
+            lock.release()
+    else:
+        with st.spinner("Another visitor is setting up the network. It will be ready in a moment …"):
+            with lock:
+                pass
+    st.rerun()
+
+
+if not dapp.is_ready() or setup_lock().locked():   # no contract yet, or a setup is still running
+    set_up_network()
+if st.sidebar.button("Reset network", icon=":material/restart_alt:",
+                     help="Deploy a fresh contract (removes all batches, for every visitor)"):
+    set_up_network(fresh=True)
 
 
 def company_label(c):
